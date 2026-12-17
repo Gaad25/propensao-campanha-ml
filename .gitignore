@@ -1,0 +1,10 @@
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+mlruns/
+mlartifacts/
+mlflow.db
+pessoal/
+exemplos/clientes_pontuados.csv

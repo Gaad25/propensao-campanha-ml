@@ -1,0 +1,549 @@
+{
+  "linhas": {
+    "treino": 27682,
+    "validacao": 2739,
+    "teste": 10755
+  },
+  "sensiveis": {
+    "lucro_com": 30620.0,
+    "lucro_sem": 29450.0,
+    "pr_auc_com": 0.3146583829920311,
+    "pr_auc_sem": 0.26459668038465156,
+    "perda_lucro": 0.038210320052253444,
+    "retiradas": false
+  },
+  "escolhido": {
+    "modelo": "random_forest",
+    "params": {
+      "max_depth": 6,
+      "min_samples_leaf": 20
+    },
+    "conjunto": "perfil_economia",
+    "colunas": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "day_of_week",
+      "pdays",
+      "previous",
+      "poutcome",
+      "emp.var.rate",
+      "cons.price.idx",
+      "cons.conf.idx",
+      "euribor3m",
+      "nr.employed"
+    ],
+    "corte": 0.1338498815
+  },
+  "validacao": {
+    "sem_calibrar": {
+      "pr_auc": 0.3146583829920311,
+      "roc_auc": 0.6568430041325798,
+      "brier": 0.18695636782195166,
+      "lift_10": 1.6367263801788834,
+      "lift_20": 1.671924796956924,
+      "conversao": 0.20737495436290618,
+      "prob_media": 0.052803671409748086
+    },
+    "calibrado": {
+      "pr_auc": 0.3146583829920311,
+      "roc_auc": 0.6568430041325798,
+      "brier": 0.15642843348384,
+      "lift_10": 1.6367263801788834,
+      "lift_20": 1.671924796956924,
+      "conversao": 0.20737495436290618,
+      "prob_media": 0.20737589943223803
+    },
+    "decisao_sem_calibrar": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 2739,
+        "contratacoes": 568,
+        "lucro": 29410.0,
+        "lucro_ao_acaso": 29410.0
+      },
+      {
+        "regra": "corte 0,50",
+        "corte": 0.5,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      }
+    ],
+    "decisao": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 2739,
+        "contratacoes": 568,
+        "lucro": 29410.0,
+        "lucro_ao_acaso": 29410.0
+      },
+      {
+        "regra": "corte escolhido",
+        "corte": 0.1338498815,
+        "ligacoes": 2128,
+        "contratacoes": 519,
+        "lucro": 30620.0,
+        "lucro_ao_acaso": 22849.39028842643
+      },
+      {
+        "regra": "corte 0,50",
+        "corte": 0.5,
+        "ligacoes": 1,
+        "contratacoes": 1,
+        "lucro": 90.0,
+        "lucro_ao_acaso": 10.737495436290617
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 2456,
+        "contratacoes": 542,
+        "lucro": 29640.0,
+        "lucro_ao_acaso": 26371.288791529754
+      }
+    ],
+    "bootstrap": {
+      "lucro_ic95": [
+        26480.0,
+        34550.74999999999
+      ],
+      "diferenca_vs_todos_ic95": [
+        -110.0,
+        2600.2499999999986
+      ]
+    }
+  },
+  "duration": {
+    "sem": {
+      "pr_auc": 0.3146583829920311,
+      "roc_auc": 0.6568430041325798,
+      "brier": 0.18695636782195166,
+      "lift_10": 1.6367263801788834,
+      "lift_20": 1.671924796956924,
+      "conversao": 0.20737495436290618,
+      "prob_media": 0.052803671409748086,
+      "corte": 0.0467965313,
+      "ligacoes": 2128,
+      "lucro": 30620.0
+    },
+    "com": {
+      "pr_auc": 0.3998140112941403,
+      "roc_auc": 0.714744535847049,
+      "brier": 0.17793704733531088,
+      "lift_10": 2.305496298961653,
+      "lift_20": 1.803918859874576,
+      "conversao": 0.20737495436290618,
+      "prob_media": 0.05557477957568456,
+      "corte": 0.028951897,
+      "ligacoes": 2128,
+      "lucro": 32120.0
+    }
+  },
+  "sensibilidade_validacao": [
+    {
+      "custo": 2,
+      "margem": 50,
+      "corte": 0.0603654204,
+      "ligacoes": 2702,
+      "lucro_modelo": 22946.0,
+      "lucro_todos": 22922.0,
+      "ganho_vs_melhor_referencia": 24.0
+    },
+    {
+      "custo": 2,
+      "margem": 100,
+      "corte": 0.0460965216,
+      "ligacoes": 2738,
+      "lucro_modelo": 51324.0,
+      "lucro_todos": 51322.0,
+      "ganho_vs_melhor_referencia": 2.0
+    },
+    {
+      "custo": 2,
+      "margem": 150,
+      "corte": 0.0460965216,
+      "ligacoes": 2738,
+      "lucro_modelo": 79724.0,
+      "lucro_todos": 79722.0,
+      "ganho_vs_melhor_referencia": 2.0
+    },
+    {
+      "custo": 2,
+      "margem": 200,
+      "corte": 0.0460965216,
+      "ligacoes": 2738,
+      "lucro_modelo": 108124.0,
+      "lucro_todos": 108122.0,
+      "ganho_vs_melhor_referencia": 2.0
+    },
+    {
+      "custo": 5,
+      "margem": 50,
+      "corte": 0.1338498815,
+      "ligacoes": 2128,
+      "lucro_modelo": 15310.0,
+      "lucro_todos": 14705.0,
+      "ganho_vs_melhor_referencia": 605.0
+    },
+    {
+      "custo": 5,
+      "margem": 100,
+      "corte": 0.0603654204,
+      "ligacoes": 2702,
+      "lucro_modelo": 43190.0,
+      "lucro_todos": 43105.0,
+      "ganho_vs_melhor_referencia": 85.0
+    },
+    {
+      "custo": 5,
+      "margem": 150,
+      "corte": 0.0603654204,
+      "ligacoes": 2702,
+      "lucro_modelo": 71540.0,
+      "lucro_todos": 71505.0,
+      "ganho_vs_melhor_referencia": 35.0
+    },
+    {
+      "custo": 5,
+      "margem": 200,
+      "corte": 0.0460965216,
+      "ligacoes": 2738,
+      "lucro_modelo": 99910.0,
+      "lucro_todos": 99905.0,
+      "ganho_vs_melhor_referencia": 5.0
+    },
+    {
+      "custo": 10,
+      "margem": 50,
+      "corte": 0.2126686861,
+      "ligacoes": 1136,
+      "lucro_modelo": 6040.0,
+      "lucro_todos": 1010.0,
+      "ganho_vs_melhor_referencia": 5030.0
+    },
+    {
+      "custo": 10,
+      "margem": 100,
+      "corte": 0.1338498815,
+      "ligacoes": 2128,
+      "lucro_modelo": 30620.0,
+      "lucro_todos": 29410.0,
+      "ganho_vs_melhor_referencia": 1210.0
+    },
+    {
+      "custo": 10,
+      "margem": 150,
+      "corte": 0.0751869788,
+      "ligacoes": 2625,
+      "lucro_modelo": 58050.0,
+      "lucro_todos": 57810.0,
+      "ganho_vs_melhor_referencia": 240.0
+    },
+    {
+      "custo": 10,
+      "margem": 200,
+      "corte": 0.0603654204,
+      "ligacoes": 2702,
+      "lucro_modelo": 86380.0,
+      "lucro_todos": 86210.0,
+      "ganho_vs_melhor_referencia": 170.0
+    },
+    {
+      "custo": 20,
+      "margem": 50,
+      "corte": 0.4258800667,
+      "ligacoes": 42,
+      "lucro_modelo": 160.0,
+      "lucro_todos": -26380.0,
+      "ganho_vs_melhor_referencia": 160.0
+    },
+    {
+      "custo": 20,
+      "margem": 100,
+      "corte": 0.2126686861,
+      "ligacoes": 1136,
+      "lucro_modelo": 12080.0,
+      "lucro_todos": 2020.0,
+      "ganho_vs_melhor_referencia": 10060.0
+    },
+    {
+      "custo": 20,
+      "margem": 150,
+      "corte": 0.1338498815,
+      "ligacoes": 2128,
+      "lucro_modelo": 35290.0,
+      "lucro_todos": 30420.0,
+      "ganho_vs_melhor_referencia": 4870.0
+    },
+    {
+      "custo": 20,
+      "margem": 200,
+      "corte": 0.1338498815,
+      "ligacoes": 2128,
+      "lucro_modelo": 61240.0,
+      "lucro_todos": 58820.0,
+      "ganho_vs_melhor_referencia": 2420.0
+    },
+    {
+      "custo": 30,
+      "margem": 50,
+      "corte": 0.5223976224,
+      "ligacoes": 1,
+      "lucro_modelo": 20.0,
+      "lucro_todos": -53770.0,
+      "ganho_vs_melhor_referencia": 20.0
+    },
+    {
+      "custo": 30,
+      "margem": 100,
+      "corte": 0.2508944763,
+      "ligacoes": 780,
+      "lucro_modelo": 3300.0,
+      "lucro_todos": -25370.0,
+      "ganho_vs_melhor_referencia": 3300.0
+    },
+    {
+      "custo": 30,
+      "margem": 150,
+      "corte": 0.2126686861,
+      "ligacoes": 1136,
+      "lucro_modelo": 18120.0,
+      "lucro_todos": 3030.0,
+      "ganho_vs_melhor_referencia": 15090.0
+    },
+    {
+      "custo": 30,
+      "margem": 200,
+      "corte": 0.1461602167,
+      "ligacoes": 1996,
+      "lucro_modelo": 40320.0,
+      "lucro_todos": 31430.0,
+      "ganho_vs_melhor_referencia": 8890.0
+    }
+  ],
+  "teste": {
+    "metricas": {
+      "pr_auc": 0.35040465345420546,
+      "roc_auc": 0.6206123810589212,
+      "brier": 0.1893018179190833,
+      "lift_10": 1.6390623043972852,
+      "lift_20": 1.54099560761347,
+      "conversao": 0.25402138540213853,
+      "prob_media": 0.26284708440113436,
+      "roc_auc_dentro_do_mes": 0.5147959478652389
+    },
+    "decisao": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 10755,
+        "contratacoes": 2732,
+        "lucro": 165650.0,
+        "lucro_ao_acaso": 165650.0
+      },
+      {
+        "regra": "corte escolhido",
+        "corte": 0.1338498815,
+        "ligacoes": 8799,
+        "contratacoes": 2439,
+        "lucro": 155910.0,
+        "lucro_ao_acaso": 135523.41701534172
+      },
+      {
+        "regra": "corte 0,50",
+        "corte": 0.5,
+        "ligacoes": 1123,
+        "contratacoes": 464,
+        "lucro": 35170.0,
+        "lucro_ao_acaso": 17296.601580660157
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 9806,
+        "contratacoes": 2617,
+        "lucro": 163640.0,
+        "lucro_ao_acaso": 151033.37052533706
+      }
+    ],
+    "decisao_tentativas_reais": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 10755,
+        "contratacoes": 2732,
+        "lucro": 45510.0,
+        "lucro_ao_acaso": 45510.0
+      },
+      {
+        "regra": "corte escolhido",
+        "corte": 0.1338498815,
+        "ligacoes": 8799,
+        "contratacoes": 2439,
+        "lucro": 56130.0,
+        "lucro_ao_acaso": 37233.14644351465
+      },
+      {
+        "regra": "corte 0,50",
+        "corte": 0.5,
+        "ligacoes": 1123,
+        "contratacoes": 464,
+        "lucro": 24700.0,
+        "lucro_ao_acaso": 4751.997210599721
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 9806,
+        "contratacoes": 2617,
+        "lucro": 53100.0,
+        "lucro_ao_acaso": 41494.28730822873
+      }
+    ],
+    "bootstrap": {
+      "lucro_ic95": [
+        147329.0,
+        163930.75
+      ],
+      "diferenca_vs_todos_ic95": [
+        -12960.0,
+        -6658.750000000007
+      ]
+    },
+    "bootstrap_tentativas_reais": {
+      "lucro_ic95": [
+        46579.75,
+        65220.5
+      ],
+      "diferenca_vs_todos_ic95": [
+        7159.75,
+        14150.749999999996
+      ]
+    },
+    "teto": 245880.0
+  },
+  "retreino": {
+    "metricas": {
+      "pr_auc": 0.545795054236441,
+      "roc_auc": 0.7243928692198801,
+      "brier": 0.16853991900724136,
+      "lift_10": 2.8098210932524887,
+      "lift_20": 2.3316251830161057,
+      "conversao": 0.25402138540213853,
+      "prob_media": 0.3158459131208647,
+      "roc_auc_dentro_do_mes": 0.6179504876659322
+    },
+    "decisao": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 10755,
+        "contratacoes": 2732,
+        "lucro": 165650.0,
+        "lucro_ao_acaso": 165650.0
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 10544,
+        "contratacoes": 2669,
+        "lucro": 161460.0,
+        "lucro_ao_acaso": 162400.1487680149
+      }
+    ],
+    "decisao_tentativas_reais": [
+      {
+        "regra": "ligar para ninguém",
+        "corte": null,
+        "ligacoes": 0,
+        "contratacoes": 0,
+        "lucro": 0.0,
+        "lucro_ao_acaso": 0.0
+      },
+      {
+        "regra": "ligar para todos",
+        "corte": null,
+        "ligacoes": 10755,
+        "contratacoes": 2732,
+        "lucro": 45510.0,
+        "lucro_ao_acaso": 45510.0
+      },
+      {
+        "regra": "corte teórico",
+        "corte": 0.1,
+        "ligacoes": 10544,
+        "contratacoes": 2669,
+        "lucro": 43060.0,
+        "lucro_ao_acaso": 44617.149232914926
+      }
+    ],
+    "bootstrap": {
+      "lucro_ic95": [
+        152829.0,
+        170311.25
+      ],
+      "diferenca_vs_todos_ic95": [
+        -5650.0,
+        -2810.0
+      ]
+    }
+  },
+  "versao_registrada": 1
+}
